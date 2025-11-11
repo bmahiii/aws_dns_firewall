@@ -1,0 +1,20 @@
+STEP 1: VPC SETUP AND ENVIRONMENT CONFIGURATION
+
+1. Logged in to AWS Management Console.
+2. Navigated to the VPC dashboard.
+3. Created a new VPC named “DNS-Firewall-VPC” with:
+   - IPv4 CIDR block: 10.0.0.0/16
+   - Tenancy: Default
+4. Created two subnets within the VPC:
+   - Public Subnet (10.0.1.0/24)
+   - Private Subnet (10.0.2.0/24)
+5. Created an Internet Gateway and attached it to the VPC.
+6. Configured the route table:
+   - Associated the Public Subnet with a route to the Internet Gateway.
+7. Launched an EC2 instance inside the VPC (Amazon Linux 2 AMI).
+   - Instance type: t2.micro (Free Tier eligible)
+   - Security group rules:
+       * Inbound: SSH (Port 22), Source: My IP
+       * Outbound: All traffic allowed
+8. Verified connectivity by connecting to the instance via SSH.
+9. VPC setup successfully completed and ready for DNS Firewall configuration.

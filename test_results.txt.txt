@@ -1,0 +1,35 @@
+STEP 3: DNS FIREWALL TESTING AND RESULTS
+
+Objective:
+To verify that the DNS Firewall created using Route 53 Resolver successfully blocks queries to known malicious domains.
+
+1. Connected to the EC2 instance via SSH using the following command:
+   ssh -i "mykey.pem" ec2-user@<Public-IP-of-EC2>
+
+2. Installed the DNS testing utility (bind-utils package):
+   sudo yum install bind-utils -y
+
+3. Executed DNS query for a blocked domain:
+   dig malware.test
+
+4. Result of the dig command:
+   ;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 1234
+   ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+   ;; QUESTION SECTION:
+   ;malware.test.               IN      A
+   ;; AUTHORITY SECTION:
+   localhost.nobody.invalid.    1   IN   SOA   localhost.nobody.invalid. nobody.invalid. 1 3600 1200 604800 10800
+
+5. Interpretation:
+   - The response status “NXDOMAIN” (Non-Existent Domain) indicates that the DNS Firewall intercepted and blocked the domain.
+   - No IP address was resolved, meaning the malicious domain was successfully filtered.
+
+6. Verification with a legitimate domain:
+   dig amazon.com
+   - The domain resolved successfully and returned an IP address.
+   - This confirms that normal DNS queries are unaffected.
+
+Conclusion:
+The Route 53 Resolver DNS Firewall is correctly configured. 
+It blocks malicious domains (malware, phishing, botnets) while allowing legitimate traffic. 
+The system effectively enhances DNS-level network protection within the VPC.

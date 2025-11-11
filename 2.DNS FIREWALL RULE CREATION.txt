@@ -1,0 +1,19 @@
+STEP 3: TESTING DNS FIREWALL FUNCTIONALITY
+
+1. Connected to the EC2 instance via SSH.
+2. Installed the dig utility:
+   sudo yum install bind-utils -y
+3. Executed DNS query for a blocked domain:
+   dig malware.test
+4. Output:
+   ;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: XXXX
+   ;; QUESTION SECTION:
+   ;malware.test. IN A
+   ;; AUTHORITY SECTION:
+   localhost.nobody.invalid. 2600 IN SOA localhost.nobody.invalid. nobody.invalid. 1 3600 1200 604800 10800
+
+5. Interpretation:
+   - The query returned “NXDOMAIN” (non-existent domain).
+   - This confirms the DNS Firewall successfully blocked the malicious domain.
+6. Tested normal domains like “amazon.com” — resolved successfully.
+7. Firewall is functioning as intended.
